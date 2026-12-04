@@ -144,10 +144,7 @@ jobs:
               {
                 "name": "LX Music",
                 "bundleIdentifier": "cn.toside.music.mobile",
-                "developerName": {
-                  "name": "mapxn",
-                  "url": "https://github.com/mapxn"
-                },
+                "developerName": "mapxn",
                 "subtitle": "LX Music Mobile - iOS Adaptation",
                 "iconURL": "https://mapxn.github.io/lx-music-mobile/icon.png",
                 "tintColor": "1F8B4C",
