@@ -125,6 +125,79 @@ jobs:
           draft: false
           files: build/lx-music-mobile-v${{ env.PACKAGE_VERSION }}-ios-unsigned.ipa
 
+      - name: Update SideStore/AltStore source JSON
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        run: |
+          RELEASE_URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/v${PACKAGE_VERSION}/lx-music-mobile-v${PACKAGE_VERSION}-ios-unsigned.ipa"
+          RELEASE_DATE=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
+
+          cat > source-apps.json <<EOF
+          {
+            "name": "LX Music (iOS)",
+            "identifier": "cn.toside.music.mobile.source",
+            "sourceURL": "https://mapxn.github.io/lx-music-mobile/apps.json",
+            "iconURL": "https://mapxn.github.io/lx-music-mobile/icon.png",
+            "tintColor": "1F8B4C",
+            "website": "https://github.com/mapxn/lx-music-mobile",
+            "apps": [
+              {
+                "name": "LX Music",
+                "bundleIdentifier": "cn.toside.music.mobile",
+                "developerName": {
+                  "name": "mapxn",
+                  "url": "https://github.com/mapxn"
+                },
+                "subtitle": "LX Music Mobile - iOS Adaptation",
+                "iconURL": "https://mapxn.github.io/lx-music-mobile/icon.png",
+                "tintColor": "1F8B4C",
+                "category": "Music",
+                "screenshotURLs": [],
+                "versions": [],
+                "appLinks": [
+                  {
+                    "name": "GitHub",
+                    "url": "https://github.com/mapxn/lx-music-mobile"
+                  }
+                ],
+                "appInfo": {
+                  "version": "${PACKAGE_VERSION}",
+                  "versionDate": "${RELEASE_DATE}",
+                  "versionDescription": "LX Music Mobile v${PACKAGE_VERSION} (iOS adaptation, synced from upstream v${PACKAGE_VERSION}). Unsigned IPA, sideload via SideStore/AltStore.",
+                  "downloadURL": "${RELEASE_URL}",
+                  "size": 0,
+                  "localizations": {
+                    "en": {
+                      "name": "LX Music",
+                      "subtitle": "LX Music Mobile - iOS Adaptation",
+                      "description": "iOS adaptation of lx-music-mobile. Synced from upstream v${PACKAGE_VERSION}."
+                    },
+                    "zh-Hans": {
+                      "name": "LX Music",
+                      "subtitle": "洛雪音乐 iOS 适配版",
+                      "description": "洛雪音乐移动端的 iOS 适配分支，同步上游 v${PACKAGE_VERSION}。未签名 IPA，需通过 SideStore/AltStore 侧载安装。"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+          EOF
+
+          node -e "JSON.parse(require('fs').readFileSync('source-apps.json','utf8'))" || exit 1
+
+          rm -rf source-branch
+          git clone --branch gh-pages --single-branch --depth 1 "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" source-branch
+          cp source-apps.json source-branch/apps.json
+          cd source-branch
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add apps.json
+          git commit -m "chore: update source to v${PACKAGE_VERSION} [skip ci]"
+          git push origin gh-pages
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
       - name: Install signing certificate
         if: ${{ env.IOS_P12_BASE64 != '' && env.IOS_P12_PASSWORD != '' && env.IOS_MOBILEPROVISION_BASE64 != '' && env.IOS_TEAM_ID != '' }}
         shell: bash
