@@ -1,46 +1,32 @@
 {
   "name": "LX Music (iOS)",
-  "identifier": "cn.toside.music.mobile.source",
-  "sourceURL": "https://mapxn.github.io/lx-music-mobile/apps.json",
+  "subtitle": "洛雪音乐 iOS 适配版",
+  "description": "lx-music-mobile 的 iOS 适配分支订阅源。未签名 IPA，通过 SideStore/AltStore 侧载安装。",
   "iconURL": "https://mapxn.github.io/lx-music-mobile/icon.png",
-  "tintColor": "1F8B4C",
   "website": "https://github.com/mapxn/lx-music-mobile",
+  "tintColor": "#1F8B4C",
+  "featuredApps": [
+    "cn.toside.music.mobile"
+  ],
   "apps": [
     {
       "name": "LX Music",
       "bundleIdentifier": "cn.toside.music.mobile",
       "developerName": "mapxn",
-      "subtitle": "LX Music Mobile - iOS Adaptation",
+      "subtitle": "洛雪音乐 iOS 适配版",
+      "localizedDescription": "洛雪音乐移动端（lx-music-mobile）的 iOS 适配分支，与上游版本同步。同步上游 v1.9.4。未签名 IPA，需通过 SideStore/AltStore 侧载安装。如果安装报错，请尝试将 IPA 重命名为 cn.toside.music.mobile.ipa 后再安装。",
       "iconURL": "https://mapxn.github.io/lx-music-mobile/icon.png",
-      "tintColor": "1F8B4C",
-      "category": "Music",
-      "screenshotURLs": [],
-      "versions": [],
-      "appLinks": [
+      "tintColor": "#1F8B4C",
+      "screenshots": [],
+      "versions": [
         {
-          "name": "GitHub",
-          "url": "https://github.com/mapxn/lx-music-mobile"
+          "version": "1.9.4",
+          "date": "2026-12-01T12:13:29Z",
+          "size": 13048322,
+          "downloadURL": "https://github.com/mapxn/lx-music-mobile/releases/download/v1.9.4/lx-music-mobile-v1.9.4-ios-unsigned.ipa",
+          "localizedDescription": "同步上游 v1.9.4。注意：Android 端为网易云歌单/Cookie 支持相关更新；iOS 端保留 https 接口调用。"
         }
-      ],
-      "appInfo": {
-        "version": "1.9.4",
-        "versionDate": "2026-12-01T12:13:29Z",
-        "versionDescription": "LX Music Mobile v1.9.4 (iOS adaptation, synced from upstream v1.9.4). Unsigned IPA, sideload via SideStore/AltStore.",
-        "downloadURL": "https://github.com/mapxn/lx-music-mobile/releases/download/v1.9.4/lx-music-mobile-v1.9.4-ios-unsigned.ipa",
-        "size": 0,
-        "localizations": {
-          "en": {
-            "name": "LX Music",
-            "subtitle": "LX Music Mobile - iOS Adaptation",
-            "description": "iOS adaptation of lx-music-mobile. Synced from upstream v1.9.4."
-          },
-          "zh-Hans": {
-            "name": "LX Music",
-            "subtitle": "洛雪音乐 iOS 适配版",
-            "description": "洛雪音乐移动端的 iOS 适配分支，同步上游 v1.9.4。未签名 IPA，需通过 SideStore/AltStore 侧载安装。"
-          }
-        }
-      }
+      ]
     }
   ]
 }
